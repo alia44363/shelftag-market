@@ -1,0 +1,15 @@
+# Installed packages (anyone can rebuild them with "npm install")
+node_modules/
+
+# Build output
+dist/
+
+# SECRETS: real passwords and connection strings. Never upload these.
+.env
+.env.local
+.env.*.local
+
+# Has student names and IDs. Submit it on Moodle only, not on public GitHub.
+submission-links.txt
+
+*.log
