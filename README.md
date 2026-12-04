@@ -1,227 +1,185 @@
 # ShelfTag Market
 
-A small supermarket catalogue built with the MERN stack for the *Web Applications Programming and Engineering* semester project.
+ShelfTag Market is a supermarket product catalogue built with the MERN stack for the **Web Applications Programming and Engineering** semester project.
 
-Shoppers browse products as **yellow shelf price labels**, grouped into **aisles** (categories). Search, aisle filter and sort all work together. Registered users can add products, and only the user who added a product can edit or delete it.
+The application allows shoppers to browse products displayed as yellow shelf price labels and organized by aisles (categories). Users can search, filter, and sort products. Registered users can add products, while only the user who created a product can edit or delete it.
 
-> Arabic step-by-step guide (code explanation, deployment, demo questions): [GUIDE-AR.md](GUIDE-AR.md)
+## Live Deployment
 
----
-
-## Steps in priority order
-
-### Priority 1 — needed to submit (deadline: Wednesday, December 23, 2026, 11:59 PM)
-
-| # | Step | Details |
-| --- | --- | --- |
-| 1 | Run it on your computer and check it works | [Run it on your computer](#run-it-on-your-computer) |
-| 2 | Push the project to a **public** GitHub repository. Every member commits real work from **their own** account | [What goes to GitHub](#what-goes-to-github) |
-| 3 | Create a free MongoDB Atlas database | [Deployment](#deployment-render--mongodb-atlas) |
-| 4 | Deploy the API on Render (Web Service) | [Deployment](#deployment-render--mongodb-atlas) |
-| 5 | Add the starter products: `npm run seed` | [Deployment](#deployment-render--mongodb-atlas) |
-| 6 | Deploy the site on Render (Static Site), then set `CLIENT_URL` on the API | [Deployment](#deployment-render--mongodb-atlas) |
-| 7 | Fill in: team names (`client/src/pages/AboutPage.jsx`), [Deployed URLs](#deployed-urls), [Contributions](#contributions), the team part of `AI-USE.md`, and `submission-links.txt` | — |
-| 8 | On GitHub: **Code → Download ZIP** (no `node_modules`, no `.env`). Submit the ZIP + `submission-links.txt` on Moodle | — |
-
-### Priority 2 — before the demo / code review
-
-| # | Step |
-| --- | --- |
-| 9 | Every member reads [GUIDE-AR.md](GUIDE-AR.md) and can explain and change any part of the code (sections 9 and 10 have likely questions and small changes) |
-
----
-
-## What goes to GitHub
-
-**Uploaded:**
-
-```
-shelftag-market/
-├── .gitignore
-├── README.md
-├── AI-USE.md
-├── GUIDE-AR.md
-├── client/
-│   ├── .env.example        (placeholders only, no secrets)
-│   ├── index.html
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── vite.config.js
-│   └── src/                (all React code)
-└── server/
-    ├── .env.example        (placeholders only, no secrets)
-    ├── package.json
-    ├── package-lock.json
-    └── src/                (all Express code)
-```
-
-**Never uploaded** (blocked by `.gitignore`):
-
-| File / folder | Why |
-| --- | --- |
-| `.env` (in `server/` or `client/`) | Real passwords and the database connection string |
-| `node_modules/` | Huge; rebuilt with `npm install` |
-| `dist/` | Build output; Render builds it |
-| `submission-links.txt` | Has student names and IDs; submit it on Moodle only |
-
-**Before every commit**, run `git status` and make sure no `.env` file is listed.
-
----
-
-## How secrets are protected
-
-| Secret | Where it lives | Where it never goes |
-| --- | --- | --- |
-| `MONGODB_URI` (database password) | `server/.env` on your PC, **Environment** tab on Render | GitHub, the code, the React site |
-| `SESSION_SECRET` | `server/.env` on your PC, **Environment** tab on Render | GitHub, the code, the React site |
-| `SEED_PASSWORD` | `server/.env` on your PC | GitHub, the code |
-| User passwords | Saved only as a **bcrypt hash** in MongoDB | Never saved as plain text, never sent back to the browser |
-
-- `.env.example` files contain **placeholders only**. Copy them to `.env` and put real values there.
-- `VITE_...` values are built into the public website: **never put a secret in them**.
-- The session cookie only holds a random id. It is `httpOnly` (JavaScript can't read it) and `secure` in production.
-- Only the owner can edit or delete a product. This is checked **on the server** inside the database query, not only by hiding buttons.
-- If a secret is ever leaked: change the database user's password in Atlas, make a new `SESSION_SECRET`, and update both on Render.
-
----
+- **Website:** https://shelftag-market-1.onrender.com
+- **API base URL:** https://shelftag-market-1.onrender.com/api
+- **Health check:** https://shelftag-market-1.onrender.com/api/health
 
 ## Features
 
-- Products page with **search by name + aisle filter + sort** (name or price), all applied at the same time with `filter()` and `sort()`
-- Register, log in, log out (bcrypt password hashing, session cookie)
-- Add, edit, delete products (create needs login; edit/delete only for the owner, checked on the server)
-- Loading, success, empty and error messages
-- Responsive layout for desktop and mobile
-- Pages: Products, Add product, Edit product, Log in, Register, About
+- Browse supermarket products.
+- Search products by name.
+- Filter products by aisle/category.
+- Sort products by name or price.
+- Register, log in, and log out.
+- Add new products when logged in.
+- Edit and delete only products owned by the logged-in user.
+- Display loading, success, empty, and error messages.
+- Responsive design for desktop and mobile devices.
 
 ## Technologies
 
 | Part | Technology |
-| --- | --- |
-| Front end | React 19, React Router 7, Vite, plain CSS |
-| Back end | Node.js, Express 5 |
-| Database | MongoDB (Atlas) with Mongoose |
-| Auth | express-session, connect-mongo (sessions saved in MongoDB), bcryptjs |
-| Hosting | Render (Static Site + Web Service) |
+|---|---|
+| Front end | React, React Router, Vite, CSS |
+| Back end | Node.js, Express |
+| Database | MongoDB with Mongoose |
+| Authentication | express-session, connect-mongo, bcryptjs |
+| Hosting | Render |
 
-## Project structure
+## Project Structure
 
-```
+```text
 shelftag-market/
-├── client/                 React single-page app
-│   └── src/
-│       ├── components/     Header, FilterBar, ProductCard, ProductForm, ...
-│       ├── pages/          ProductsPage, LoginPage, RegisterPage, ...
-│       ├── api.js          one helper for all API calls
-│       ├── constants.js    aisles, units, sort options
-│       └── styles.css
-└── server/                 Express API
-    └── src/
-        ├── models/         User.js, Product.js (Mongoose schemas)
-        ├── routes/         auth.js, products.js
-        ├── middleware/     requireAuth.js, errorHandler.js
-        ├── data/           seedData.js (starter products)
-        ├── app.js          middleware + routes
-        └── index.js        connects to MongoDB and starts the server
+├── client/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── api.js
+│   │   ├── constants.js
+│   │   └── styles.css
+│   ├── package.json
+│   └── package-lock.json
+├── server/
+│   ├── src/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   ├── data/
+│   │   ├── app.js
+│   │   └── index.js
+│   ├── package.json
+│   └── package-lock.json
+├── README.md
+├── AI-USE.md
+└── GUIDE-AR.md
 ```
 
-## Run it on your computer
+## Running the Project Locally
 
-You need **Node.js 20.19+ or 22.12+**.
+### Requirements
 
-### Quick test (no database account needed)
+- Node.js 20.19+ or 22.12+
+- MongoDB database
 
-Uses a temporary MongoDB in memory. The first run downloads MongoDB 4.4 (~280 MB) once. Data is lost when you stop it.
+### 1. Start the Backend
 
 ```bash
-# terminal 1
 cd server
 npm install
-npm run dev:memory
+npm run dev
+```
 
-# terminal 2
+Make sure the required environment variables are configured in `server/.env`.
+
+### 2. Start the Frontend
+
+Open another terminal:
+
+```bash
 cd client
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173 — local test account: `demo_store` / `demo12345` (only for this temporary database).
+Open the local address displayed by Vite, usually:
 
-### With your MongoDB Atlas database
-
-```bash
-cd server
-copy .env.example .env      # (Mac/Linux: cp .env.example .env) then put your real values in .env
-npm install
-npm run seed                # adds the starter products (only if the database is empty)
-npm run dev
+```text
+http://localhost:5173
 ```
 
-Then start the client the same way (`cd client`, `npm install`, `npm run dev`).
+## Environment Variables
 
-## Environment variables
+The backend uses the following environment variables:
 
-**server/.env**
+| Variable | Description |
+|---|---|
+| `MONGODB_URI` | MongoDB connection string |
+| `SESSION_SECRET` | Secret used to sign session cookies |
+| `CLIENT_URL` | Frontend website URL |
+| `NODE_ENV` | Application environment |
+| `SEED_PASSWORD` | Password for the demo user created by the seed script |
+| `PORT` | Server port; Render provides this automatically |
 
-| Name | What it is |
-| --- | --- |
-| `MONGODB_URI` | MongoDB Atlas connection string |
-| `SESSION_SECRET` | Long random text used to sign the session cookie |
-| `CLIENT_URL` | Address of the React site, e.g. `https://shelftag.onrender.com` (no `/` at the end) |
-| `NODE_ENV` | `production` on Render, `development` locally |
-| `SEED_PASSWORD` | Password of the `demo_store` user created by `npm run seed` (choose your own) |
-| `PORT` | Set automatically by Render (defaults to 4000 locally) |
+The frontend may use:
 
-**client/.env** (optional, public — no secrets)
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | API base URL, if required by the deployment configuration |
 
-| Name | What it is |
-| --- | --- |
-| `VITE_API_URL` | Leave empty when Render rewrites `/api/*` to the API. Otherwise the API address. |
+**Important:** Real credentials and passwords must never be committed to GitHub. Keep them in environment variables or local `.env` files.
 
-## API
+## API Endpoints
 
-| Method | Path | Who | What |
-| --- | --- | --- | --- |
-| GET | `/api/products` | anyone | all products |
-| GET | `/api/products/:id` | anyone | one product |
-| POST | `/api/products` | logged in | create (owner = you) |
-| PUT | `/api/products/:id` | owner only | update |
-| DELETE | `/api/products/:id` | owner only | delete |
-| POST | `/api/auth/register` | anyone | create account and log in |
-| POST | `/api/auth/login` | anyone | log in |
-| POST | `/api/auth/logout` | anyone | log out |
-| GET | `/api/auth/me` | anyone | current user or `null` |
-| GET | `/api/health` | anyone | health check |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/products` | Get all products |
+| GET | `/api/products/:id` | Get one product |
+| POST | `/api/products` | Add a product (login required) |
+| PUT | `/api/products/:id` | Update a product (owner only) |
+| DELETE | `/api/products/:id` | Delete a product (owner only) |
+| POST | `/api/auth/register` | Register a new account |
+| POST | `/api/auth/login` | Log in |
+| POST | `/api/auth/logout` | Log out |
+| GET | `/api/auth/me` | Get the current user |
+| GET | `/api/health` | Check API health |
 
-Status codes: `200/201` success, `400` invalid data, `401` not logged in, `403` not the owner, `404` not found, `409` username taken, `500` server error.
+## Security
 
-## Deployment (Render + MongoDB Atlas)
+- User passwords are hashed using bcryptjs.
+- Sessions are stored in MongoDB.
+- Authentication is required to add products.
+- Only the product owner can update or delete that product.
+- Sensitive environment variables are not included in the public frontend.
 
-1. **Atlas:** create a free **M0** cluster, a database user, allow network access from `0.0.0.0/0` (Render's address changes), and copy the connection string. Add `shelftag` after `.net/`.
-2. **API — Render Web Service:** root directory `server`, build `npm install`, start `npm start`, instance **Free**. In **Environment** add `MONGODB_URI`, `SESSION_SECRET`, `NODE_ENV=production`. Check `https://YOUR-API.onrender.com/api/health`.
-3. **Starter products:** on your PC, put `MONGODB_URI` and `SEED_PASSWORD` in `server/.env`, then `npm run seed`.
-4. **Site — Render Static Site:** root directory `client`, build `npm install && npm run build`, publish directory `dist`. Add two **Rewrite** rules, in this order:
-   - `/api/*` → `https://YOUR-API.onrender.com/api/*`
-   - `/*` → `/index.html`
-5. On the API, set `CLIENT_URL` to the site's address and save (it redeploys).
+## Deployment
 
-## Deployed URLs
+The project is deployed using Render:
 
-- Site: `https://...onrender.com` *(fill in)*
-- API base URL: `https://...onrender.com/api` *(fill in)*
+- The backend runs as a Render Web Service.
+- The frontend runs as a Render Static Site.
+- MongoDB is used as the database.
 
-## Demo account
+## Demo Account
 
-`npm run seed` creates the user **demo_store**, which owns the starter products. Its password is the `SEED_PASSWORD` you chose (not stored in the code).
+A demo account can be created using the project's seed script:
 
-## Contributions
+```bash
+npm run seed
+```
 
-| Student | Contribution |
-| --- | --- |
-| Student 1 *(name)* | *(fill in)* |
-| Student 2 *(name)* | *(fill in)* |
-| Student 3 *(name)* | *(fill in)* |
+The demo username is:
 
-## AI use
+```text
+demo_store
+```
 
-See [AI-USE.md](AI-USE.md).
+The password is configured through the `SEED_PASSWORD` environment variable. Do not publish the actual password in this README.
+
+## Project Information
+
+- **Project:** ShelfTag Market
+- **Course:** Web Applications Programming and Engineering
+- **Student:** علياء العاصم
+- **Team size:** 1
+
+## Contribution
+
+The project was developed individually by علياء العاصم.
+
+The work included frontend development, backend development, database integration, authentication, product management, testing, and deployment.
+
+## AI Use
+
+Please refer to [AI-USE.md](AI-USE.md) for information about the use of AI tools during project development.
+
+## Additional Documentation
+
+- [Arabic Project Guide](GUIDE-AR.md)
+- [AI Use Declaration](AI-USE.md)
