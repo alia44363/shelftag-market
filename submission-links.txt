@@ -1,0 +1,17 @@
+Project title: ShelfTag Market
+
+Student:
+Name: علياء العلوان
+ID: 2440180
+
+Public GitHub repository URL:
+https://github.com/alia44363/shelftag-market
+
+Commit hash of the submitted version:
+3b11b4c5de5117b07c97cf602005561c91571400
+
+Deployed React site URL:
+https://shelftag-market-client.onrender.com
+
+Deployed API base URL:
+https://shelftag-market-1.onrender.com/api
